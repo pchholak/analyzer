@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
 
@@ -99,7 +100,7 @@ class DataContainer:
         return obj
 
     @classmethod
-    def from_sqlitedb_table(cls, fpath_db: str, table_name: str):
+    def from_sqlitedb_table(cls, fpath_db: Path | str, table_name: str):
         conn = sqlite3.connect(fpath_db)
         df = pd.read_sql_query(f"SELECT * FROM {table_name}", conn)
         conn.close()
