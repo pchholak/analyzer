@@ -116,7 +116,7 @@ class ClinicalDataContainer(DataContainer):
         sheet_name=0,
         low_memory=True,
         cols_dt=[],
-        preprocess_opts={},
+        preprocess_opts={"drop_incomplete_rows": False, "format_dashed_mrns": False},
         allow_duplicate_mrns: bool = False,
     ) -> None:
         super().__init__(fpath, usecols, sheet_name, low_memory, cols_dt)
